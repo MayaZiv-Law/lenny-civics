@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#5b4cdb">
+  <title>אזרחות - לני</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <button id="btn-home" class="header-btn" aria-label="דף הבית">🏠</button>
+    <h1 id="page-title">אזרחות</h1>
+    <button id="btn-progress" class="header-btn" aria-label="התקדמות">📊</button>
+  </header>
+
+  <main id="app">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="welcome">
+        <h2>אזרחות לכיתה י׳</h2>
+        <p class="subtitle">בחרי איך ללמוד</p>
+      </div>
+      <div class="mode-grid">
+        <button class="mode-card" data-action="summaries"><span class="emoji">📖</span><span>סיכומים</span></button>
+        <button class="mode-card" data-action="flashcards"><span class="emoji">🃏</span><span>כרטיסיות</span></button>
+        <button class="mode-card" data-action="quiz"><span class="emoji">❓</span><span>חידון לפי פרק</span></button>
+        <button class="mode-card final" data-action="final-test"><span class="emoji">🎯</span><span>מבחן סופי</span></button>
+      </div>
+      <div class="chapters-preview" id="chapters-preview"></div>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section id="view-summary" class="view">
+      <div class="chapter-picker" id="summary-chapter-picker"></div>
+      <article id="summary-content" class="summary-content"></article>
+    </section>
+
+    <!-- FLASHCARDS VIEW -->
+    <section id="view-flashcards" class="view">
+      <div class="chapter-picker" id="flashcards-chapter-picker"></div>
+      <div id="flashcards-container" class="flashcards-container"></div>
+    </section>
+
+    <!-- QUIZ VIEW (per chapter) -->
+    <section id="view-quiz" class="view">
+      <div class="chapter-picker" id="quiz-chapter-picker"></div>
+      <div id="quiz-container" class="quiz-container"></div>
+    </section>
+
+    <!-- FINAL TEST VIEW (mixed 20 questions) -->
+    <section id="view-final-test" class="view">
+      <div id="final-test-container" class="quiz-container"></div>
+    </section>
+
+    <!-- PROGRESS VIEW -->
+    <section id="view-progress" class="view">
+      <h2>ההתקדמות שלך</h2>
+      <div id="progress-content"></div>
+      <button id="btn-reset-progress" class="btn-danger">איפוס התקדמות</button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn" data-action="summaries"><span class="nav-icon">📖</span><span>סיכומים</span></button>
+    <button class="nav-btn" data-action="flashcards"><span class="nav-icon">🃏</span><span>כרטיסיות</span></button>
+    <button class="nav-btn" data-action="quiz"><span class="nav-icon">❓</span><span>חידון</span></button>
+    <button class="nav-btn" data-action="final-test"><span class="nav-icon">🎯</span><span>מבחן</span></button>
+  </nav>
+
+  <script src="content.js"></script>
+  <script src="quiz-data.js"></script>
+  <script src="flashcards.js"></script>
+  <script src="quiz.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
